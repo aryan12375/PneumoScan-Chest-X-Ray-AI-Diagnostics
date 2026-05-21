@@ -1,0 +1,61 @@
+# ── requirements.txt ──────────────────────────────────────────────────────────
+torch>=2.2.0
+torchvision>=0.17.0
+streamlit>=1.33.0
+opencv-python-headless>=4.9.0
+Pillow>=10.0.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+matplotlib>=3.8.0
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Project layout
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# pneumoscan/
+# ├── app.py                   ← Streamlit UI
+# ├── gradcam_engine.py        ← Grad-CAM module
+# ├── train.py                 ← Full training pipeline
+# ├── requirements.txt
+# │
+# ├── data/
+# │   ├── train/
+# │   │   ├── NORMAL/
+# │   │   └── PNEUMONIA/
+# │   ├── val/
+# │   │   ├── NORMAL/
+# │   │   └── PNEUMONIA/
+# │   └── test/
+# │       ├── NORMAL/
+# │       └── PNEUMONIA/
+# │
+# ├── weights/
+# │   └── pneumoscan_densenet121.pth   ← saved after training
+# │
+# └── plots/
+#     ├── loss_curves.png
+#     ├── confusion_matrix.png
+#     ├── roc_curve.png
+#     └── pr_curve.png
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# Commands
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# 1. Install deps
+#    pip install -r requirements.txt
+#
+# 2. Train (Kaggle / Colab with T4 GPU recommended)
+#    python train.py
+#
+# 3. Launch the app (after training)
+#    streamlit run app.py
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# Kaggle dataset
+# ─────────────────────────────────────────────────────────────────────────────
+# kaggle datasets download -d paultimothymooney/chest-xray-pneumonia
+# unzip chest-xray-pneumonia.zip -d data_raw
+#
+# The raw zip already contains train/val/test splits — just rename the
+# root folder to "data/" and ensure NORMAL / PNEUMONIA subfolders exist.

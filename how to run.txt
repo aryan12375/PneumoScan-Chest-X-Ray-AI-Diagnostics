@@ -1,0 +1,6 @@
+Open VS Code, make sure you are in the PneumoScan folder
+streamlit run app_py.py
+
+then click +
+
+streamlit run dashboard_py.py --server.port 8502

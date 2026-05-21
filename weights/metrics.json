@@ -1,0 +1,6 @@
+{
+  "roc_auc": 0.9379,
+  "pr_auc": 0.9214,
+  "test_acc": 0.7772,
+  "best_val_loss": 0.0048
+}
