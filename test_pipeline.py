@@ -1,20 +1,20 @@
 import torch
 import unittest
-import os
 from gradcam_engine import generate_gradcam
-from train_py import build_model, clahe_preprocess
+from train_py import DEVICE, build_model, clahe_preprocess
 from PIL import Image
 import numpy as np
 
 class TestPneumoScan(unittest.TestCase):
     
     def setUp(self):
-        self.model = build_model(num_classes=2).eval()
+        # Unit tests must not download ImageNet weights.
+        self.model = build_model(num_classes=2, pretrained=False).eval()
         self.dummy_img = Image.fromarray(np.random.randint(0, 255, (300, 300, 3), dtype=np.uint8))
 
     def test_model_output_shape(self):
         """Test if model returns logits of shape [batch, 2]"""
-        dummy_input = torch.randn(1, 3, 224, 224)
+        dummy_input = torch.randn(1, 3, 224, 224, device=DEVICE)
         output = self.model(dummy_input)
         self.assertEqual(output.shape, (1, 2))
 
@@ -26,7 +26,7 @@ class TestPneumoScan(unittest.TestCase):
 
     def test_gradcam_execution(self):
         """Test if Grad-CAM engine runs without crashing and returns an image"""
-        dummy_input = torch.randn(1, 3, 224, 224)
+        dummy_input = torch.randn(1, 3, 224, 224, device=DEVICE)
         target_layer = "features.denseblock4.denselayer16.conv2"
         try:
             heatmap = generate_gradcam(self.model, dummy_input, self.dummy_img, target_layer)

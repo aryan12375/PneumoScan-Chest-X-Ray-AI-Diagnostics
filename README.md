@@ -47,5 +47,15 @@ streamlit run app_py.py
 streamlit run dashboard_py.py --server.port 8502
 ```
 
+### 4. Run the Pipeline Tests
+```bash
+python -m unittest test_pipeline.py
+```
+
+The checked-in model and sample test images are enough to run the apps. Full
+training additionally requires `data/train/{NORMAL,PNEUMONIA}` and
+`data/val/{NORMAL,PNEUMONIA}` from the Kaggle dataset; the repository's small
+`data/test` subset is only for smoke testing.
+
 ## ⚖️ Clinical Note
 This tool is designed as a decision-support system for radiologists. It prioritizes sensitivity (Recall) to ensure no potential infections are missed, meaning it may produce occasional false positives that require human verification.

@@ -112,8 +112,10 @@ def compute_class_weights(dataset: XRayDataset) -> torch.Tensor:
 
 
 # ── Model ─────────────────────────────────────────────────────────────────────
-def build_model(num_classes: int = 2) -> nn.Module:
-    model = models.densenet121(pretrained=True)
+def build_model(num_classes: int = 2, pretrained: bool = True) -> nn.Module:
+    """Build DenseNet-121; tests can disable the optional weight download."""
+    weights = models.DenseNet121_Weights.DEFAULT if pretrained else None
+    model = models.densenet121(weights=weights)
     # Replace final FC: 1024 → 2
     in_feats = model.classifier.in_features
     model.classifier = nn.Sequential(
@@ -240,6 +242,41 @@ def plot_pr(y_true, y_prob):
     return pr_auc
 
 
+def plot_performance_dashboard(y_true, y_pred, y_prob):
+    """Save the combined chart consumed first by dashboard_py.py."""
+    cm = confusion_matrix(y_true, y_pred)
+    fpr, tpr, _ = roc_curve(y_true, y_prob)
+    roc_auc = auc(fpr, tpr)
+
+    fig, (ax_cm, ax_roc) = plt.subplots(1, 2, figsize=(12, 5))
+
+    image = ax_cm.imshow(cm, cmap="Blues")
+    ax_cm.set_xticks([0, 1], labels=["Normal", "Pneumonia"])
+    ax_cm.set_yticks([0, 1], labels=["Normal", "Pneumonia"])
+    ax_cm.set_xlabel("Predicted")
+    ax_cm.set_ylabel("Actual")
+    ax_cm.set_title("Confusion Matrix")
+    for row in range(2):
+        for col in range(2):
+            ax_cm.text(col, row, str(cm[row, col]), ha="center", va="center")
+    fig.colorbar(image, ax=ax_cm)
+
+    ax_roc.plot(fpr, tpr, color="#1a6cf6", lw=2, label=f"AUC = {roc_auc:.4f}")
+    ax_roc.plot([0, 1], [0, 1], linestyle="--", color="#4a6080")
+    ax_roc.set_xlabel("FPR")
+    ax_roc.set_ylabel("TPR")
+    ax_roc.set_title("ROC Curve")
+    ax_roc.legend(loc="lower right")
+
+    fig.tight_layout()
+    fig.savefig(
+        f"{CFG['plots_dir']}/performance_dashboard.png",
+        dpi=150,
+        bbox_inches="tight",
+    )
+    plt.close(fig)
+
+
 # ── Main training loop ─────────────────────────────────────────────────────────
 def main():
     train_ds = XRayDataset(os.path.join(CFG["data_root"], "train"), augment=True)
@@ -304,7 +341,11 @@ def main():
 
     # ── Final evaluation on test set ──────────────────────────────────────
     print("\n[eval] loading best checkpoint …")
-    model.load_state_dict(torch.load(f"{CFG['weights_dir']}/pneumoscan_densenet121.pth", map_location=DEVICE))
+    model.load_state_dict(torch.load(
+        f"{CFG['weights_dir']}/pneumoscan_densenet121.pth",
+        map_location=DEVICE,
+        weights_only=True,
+    ))
 
     y_true, y_pred, y_prob = evaluate(model, test_dl, criterion)
 
@@ -315,6 +356,7 @@ def main():
     pr_auc  = plot_pr(y_true, y_prob)
     plot_confusion_matrix(y_true, y_pred)
     plot_loss_curves(hist)
+    plot_performance_dashboard(y_true, y_pred, y_prob)
 
     summary = {
         "roc_auc":    round(roc_auc, 4),

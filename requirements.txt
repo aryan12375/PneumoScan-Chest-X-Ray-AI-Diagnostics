@@ -7,15 +7,16 @@ Pillow>=10.0.0
 numpy>=1.26.0
 scikit-learn>=1.4.0
 matplotlib>=3.8.0
+pandas>=2.2.0
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Project layout
 # ─────────────────────────────────────────────────────────────────────────────
 #
 # pneumoscan/
-# ├── app.py                   ← Streamlit UI
+# ├── app_py.py                ← Streamlit UI
 # ├── gradcam_engine.py        ← Grad-CAM module
-# ├── train.py                 ← Full training pipeline
+# ├── train_py.py              ← Full training pipeline
 # ├── requirements.txt
 # │
 # ├── data/
@@ -46,10 +47,10 @@ matplotlib>=3.8.0
 #    pip install -r requirements.txt
 #
 # 2. Train (Kaggle / Colab with T4 GPU recommended)
-#    python train.py
+#    python train_py.py
 #
 # 3. Launch the app (after training)
-#    streamlit run app.py
+#    streamlit run app_py.py
 #
 # ─────────────────────────────────────────────────────────────────────────────
 # Kaggle dataset

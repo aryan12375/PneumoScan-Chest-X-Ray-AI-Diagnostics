@@ -196,7 +196,7 @@ def load_model():
         torch.nn.Dropout(0.3),
         torch.nn.Linear(1024, 2)
     )
-    state = torch.load(MODEL_PATH, map_location=DEVICE)
+    state = torch.load(MODEL_PATH, map_location=DEVICE, weights_only=True)
     model.load_state_dict(state)
     model.to(DEVICE).eval()
     return model

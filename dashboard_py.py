@@ -66,17 +66,10 @@ real_chart_path = os.path.join(PLOTS_DIR, "performance_dashboard.png")
 if os.path.exists(real_chart_path):
     st.image(real_chart_path, use_container_width=True, caption="Final Evaluation: Confusion Matrix & ROC Curve")
 else:
-    c1, c2 = st.columns(2)
-    with c1:
-        st.subheader("📈 Training & Validation Loss")
-        loss_path = os.path.join(PLOTS_DIR, "loss_curves.png")
-        if os.path.exists(loss_path):
-            st.image(loss_path, use_container_width=True)
-    with c2:
-        st.subheader("🔢 Confusion Matrix")
-        cm_path = os.path.join(PLOTS_DIR, "confusion_matrix.png")
-        if os.path.exists(cm_path):
-            st.image(cm_path, use_container_width=True)
+    st.warning(
+        "The combined evaluation chart is missing. Run `python train_py.py` "
+        "to regenerate metrics and plots from one consistent evaluation run."
+    )
 
 # ── MLOps / Carbon Footprint ──────────────────────────────────────────────────
 st.markdown("---")
