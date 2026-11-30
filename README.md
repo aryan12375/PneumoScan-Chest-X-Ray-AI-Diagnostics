@@ -8,10 +8,15 @@ A production-grade deep learning pipeline for detecting Pneumonia from Chest X-r
 *   **Performance Dashboard**: A dedicated admin panel to track ROC-AUC, Confusion Matrices, and training metrics.
 
 ## 📊 Performance
-The model was trained on the Kaggle Chest X-ray dataset and achieved:
-*   **ROC-AUC**: 0.9379
-*   **Recall (Sensitivity)**: 100% (Zero false negatives on the test set)
-*   **Accuracy**: ~78% (Optimized for high sensitivity to ensure patient safety)
+The model was trained on the Kaggle Chest X-ray (Pneumonia) dataset. These are the test-set results, as recorded in `weights/metrics.json`:
+
+| Metric | Value |
+| --- | --- |
+| ROC-AUC | **0.938** |
+| PR-AUC | **0.921** |
+| Accuracy | 77.7% |
+
+The decision threshold favours sensitivity over accuracy: missing a pneumonia case costs more than a false alarm a radiologist can dismiss. A high AUC alongside lower accuracy shows the model ranks cases well, while the operating point deliberately accepts extra false positives.
 
 ## 🛠️ Tech Stack
 *   **Engine**: PyTorch (Deep Learning)
