@@ -1,13 +1,17 @@
-# PneumoScan AI 🫁
-A production-grade deep learning pipeline for detecting Pneumonia from Chest X-rays. This project uses a DenseNet-121 architecture with Grad-CAM explainability to provide clinicians with both a diagnosis and a visual "proof" of infection.
+# PneumoScan
+Detects pneumonia from chest X-rays with DenseNet-121. Each prediction comes with a Grad-CAM heatmap showing which part of the lung the model focused on.
 
-## 🚀 Key Features
-*   **DenseNet-121 Backbone**: Leverages transfer learning for high-accuracy feature extraction.
+## Why I built this
+
+I wanted to try AI in healthcare, and this was my first project there.
+
+## Key Features
+*   **DenseNet-121 Backbone**: Transfer learning from ImageNet weights.
 *   **Grad-CAM Saliency Maps**: Generates heatmaps to visualize exactly where the model is looking, ensuring clinical accountability.
 *   **CLAHE Preprocessing**: Automatically enhances X-ray contrast to improve visibility of lung opacities before inference.
 *   **Performance Dashboard**: A dedicated admin panel to track ROC-AUC, Confusion Matrices, and training metrics.
 
-## 📊 Performance
+## Performance
 The model was trained on the Kaggle Chest X-ray (Pneumonia) dataset. These are the test-set results, as recorded in `weights/metrics.json`:
 
 | Metric | Value |
@@ -18,13 +22,13 @@ The model was trained on the Kaggle Chest X-ray (Pneumonia) dataset. These are t
 
 The decision threshold favours sensitivity over accuracy: missing a pneumonia case costs more than a false alarm a radiologist can dismiss. A high AUC alongside lower accuracy shows the model ranks cases well, while the operating point deliberately accepts extra false positives.
 
-## 🛠️ Tech Stack
+## Tech Stack
 *   **Engine**: PyTorch (Deep Learning)
 *   **UI**: Streamlit (Web Interface)
 *   **CV**: OpenCV / PIL (Image Preprocessing)
 *   **Explainability**: Torch-based Grad-CAM hooks
 
-## 📦 Project Structure
+## Project Structure
 ```text
 PneumoScan/
 ├── app_py.py            # Main Diagnostic App
@@ -35,7 +39,7 @@ PneumoScan/
 └── data/                # Sample test images
 ```
 
-## ⚙️ Setup & Usage
+## Setup & Usage
 
 ### 1. Install Dependencies
 ```bash
@@ -62,5 +66,5 @@ training additionally requires `data/train/{NORMAL,PNEUMONIA}` and
 `data/val/{NORMAL,PNEUMONIA}` from the Kaggle dataset; the repository's small
 `data/test` subset is only for smoke testing.
 
-## ⚖️ Clinical Note
+## Clinical Note
 This tool is designed as a decision-support system for radiologists. It prioritizes sensitivity (Recall) to ensure no potential infections are missed, meaning it may produce occasional false positives that require human verification.
