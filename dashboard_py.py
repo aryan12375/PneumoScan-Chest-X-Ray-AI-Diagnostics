@@ -21,8 +21,9 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ── Load Data ─────────────────────────────────────────────────────────────────
-METRICS_PATH = "weights/metrics.json"
-PLOTS_DIR    = "plots"
+BASE_DIR     = os.path.dirname(os.path.abspath(__file__))
+METRICS_PATH = os.path.join(BASE_DIR, "weights", "metrics.json")
+PLOTS_DIR    = os.path.join(BASE_DIR, "plots")
 
 def load_metrics():
     if os.path.exists(METRICS_PATH):
@@ -64,7 +65,7 @@ st.subheader("📈 Real Model Performance (Kaggle Training)")
 real_chart_path = os.path.join(PLOTS_DIR, "performance_dashboard.png")
 
 if os.path.exists(real_chart_path):
-    st.image(real_chart_path, use_container_width=True, caption="Final Evaluation: Confusion Matrix & ROC Curve")
+    st.image(real_chart_path, width="stretch", caption="Final Evaluation: Confusion Matrix & ROC Curve")
 else:
     st.warning(
         "The combined evaluation chart is missing. Run `python train_py.py` "
@@ -74,10 +75,10 @@ else:
 # ── MLOps / Carbon Footprint ──────────────────────────────────────────────────
 st.markdown("---")
 st.subheader("🌿 MLOps & Sustainability")
-emissions_path = "weights/emissions.csv"
+emissions_path = os.path.join(BASE_DIR, "weights", "emissions.csv")
 if os.path.exists(emissions_path):
     df = pd.read_csv(emissions_path)
-    st.dataframe(df, use_container_width=True)
+    st.dataframe(df, width="stretch")
     total_co2 = df["emissions"].sum()
     st.success(f"Total Carbon Footprint: **{total_co2:.6f} kg CO2**")
 else:

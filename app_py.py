@@ -180,7 +180,8 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ── Constants ─────────────────────────────────────────────────────────────────
-MODEL_PATH   = "weights/pneumoscan_densenet121.pth"
+BASE_DIR     = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH   = os.path.join(BASE_DIR, "weights", "pneumoscan_densenet121.pth")
 CLASSES      = ["Normal", "Pneumonia"]
 IMG_SIZE     = 224
 DEVICE       = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -263,7 +264,7 @@ with col_upload:
         img = Image.open(uploaded).convert("RGB")
         st.markdown('<div style="height:1.2rem"></div>', unsafe_allow_html=True)
         st.markdown('<div class="img-panel">', unsafe_allow_html=True)
-        st.image(img, use_container_width=True)
+        st.image(img, width="stretch")
         st.markdown(f'<div class="img-caption">Input · {img.size[0]}×{img.size[1]}px</div>', unsafe_allow_html=True)
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -362,12 +363,12 @@ with col_results:
         c1, c2 = st.columns(2, gap="small")
         with c1:
             st.markdown('<div class="img-panel">', unsafe_allow_html=True)
-            st.image(img.resize((IMG_SIZE, IMG_SIZE)), use_container_width=True)
+            st.image(img.resize((IMG_SIZE, IMG_SIZE)), width="stretch")
             st.markdown('<div class="img-caption">Original</div>', unsafe_allow_html=True)
             st.markdown('</div>', unsafe_allow_html=True)
         with c2:
             st.markdown('<div class="img-panel">', unsafe_allow_html=True)
-            st.image(heatmap_pil, use_container_width=True)
+            st.image(heatmap_pil, width="stretch")
             st.markdown('<div class="img-caption">Grad-CAM overlay</div>', unsafe_allow_html=True)
             st.markdown('</div>', unsafe_allow_html=True)
 
